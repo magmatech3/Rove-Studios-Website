@@ -1,0 +1,9 @@
+{
+  "name": "rove-studios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rove Studios — static e-commerce demo site",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

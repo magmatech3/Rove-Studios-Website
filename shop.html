@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Rove Studios · Drop Vol. 01</title>
+<meta name="description" content="Shop the full Rove Studios catalog — oversized hoodies, utility jackets, graphic tees and baggy trousers. Final Call sale now live. Cash on delivery, nationwide shipping.">
+<meta name="theme-color" content="#D71927">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D71927'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%23FFFFFF'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/global.css?v=13">
+<style>
+/* ============ SHOP FILM HERO — split copy + soundtrack video ============ */
+.shop-hero{
+  display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  min-height:calc(100svh - var(--header-h) - var(--announce-h));
+  background:linear-gradient(180deg,#0A2B3E 0%,#123440 55%,#1D2F34 100%);
+  border-bottom:1px solid var(--line);position:relative;padding:0;overflow:hidden;
+}
+.sh-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5vw,72px) clamp(20px,4.6vw,68px)}
+.sh-kicker{color:#FF6069}
+.sh-title{font-family:var(--font-head);font-size:clamp(46px,7.2vw,108px);line-height:.92;text-transform:uppercase;letter-spacing:.01em;margin:14px 0 20px;color:#F4FAFD}
+.sh-title em{font-style:normal;color:#FF4550}
+.sh-lede{max-width:43ch;color:rgba(233,244,251,.82);font-size:clamp(14px,1.45vw,16.5px);line-height:1.72}
+.sh-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.shop-hero .btn-ghost{border-color:rgba(255,255,255,.38);color:#F4FAFD;background:rgba(255,255,255,.04)}
+.shop-hero .btn-ghost:hover{border-color:#FF4550;color:#fff;background:rgba(255,255,255,.10)}
+.sh-meta{display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap;margin-top:clamp(22px,3.2vw,36px);padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(233,244,251,.72)}
+.sh-meta b{display:block;color:#FF6B74;font-weight:700;margin-bottom:3px}
+.sh-media{position:relative;overflow:hidden;background:linear-gradient(180deg,#0A2B3E 0%,#123440 55%,#1D2F34 100%)}
+.sh-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 17%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 17%);
+}
+.shop-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,34,49,.18),rgba(8,34,49,0) 38%,rgba(8,34,49,.46))}
+.sh-play{
+  position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:rgba(8,34,49,.42);color:#fff;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+.sh-play svg{width:54px;height:54px;border:1px solid rgba(255,255,255,.6);border-radius:50%;padding:14px;background:rgba(215,25,39,.9)}
+.sh-media.blocked .sh-play{display:flex}
+.sh-badge{position:absolute;left:18px;bottom:18px;z-index:2;font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);background:rgba(8,34,49,.45);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sound-toggle{
+  position:absolute;right:18px;top:18px;z-index:3;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 13px;border-radius:999px;background:rgba(8,34,49,.55);border:1px solid rgba(255,255,255,.34);
+  color:#fff;font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s;
+}
+.sound-toggle:hover{background:rgba(8,34,49,.82);border-color:rgba(255,255,255,.6)}
+.sound-toggle svg{width:16px;height:16px;flex:none}
+.sound-toggle .slash{display:none}
+.sound-toggle:not(.on) .slash{display:block}
+.sound-toggle.on{background:rgba(215,25,39,.88);border-color:rgba(255,255,255,.42)}
+@media (max-width:900px){
+  .shop-hero{grid-template-columns:1fr;min-height:0}
+  .sh-copy{padding-block:clamp(30px,7vw,46px) clamp(24px,6vw,38px)}
+  .sh-title{font-size:clamp(42px,12.5vw,68px)}
+  .sh-media{position:relative;aspect-ratio:16/9;min-height:0;background:#1D2F34}
+  .sh-video{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 15%);mask-image:linear-gradient(180deg,transparent 0,#000 15%)}
+  .sh-meta{margin-top:20px;padding-top:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sh-video{display:none}
+  .sh-media{background:#08222f url("./assets/shop-film-poster.jpg") center/cover no-repeat}
+  .sound-toggle,.sh-play{display:none!important}
+}
+@media (max-width:640px){
+  .sh-badge{font-size:8px;left:12px;bottom:12px}
+  .sound-toggle{right:12px;top:12px;padding:8px 11px;font-size:8px}
+  .sh-play svg{width:46px;height:46px;padding:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- UI icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-star" viewBox="0 0 24 24">
+  <path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8L12 2z"/>
+</symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M20.5 20.5 16.6 16.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5.4 7.6h13.2l-1 12.8H6.4zM8.6 10.4V6.2a3.4 3.4 0 0 1 6.8 0v4.2"/></symbol>
+<symbol id="i-cod" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.4" cy="12" r=".9" fill="currentColor"/><circle cx="17.6" cy="12" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-exchange" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M17 2.5l4 4-4 4 M21 6.5H7a4 4 0 0 0-4 4v1 M7 21.5l-4-4 4-4 M3 17.5h14a4 4 0 0 0 4-4v-1"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M1.5 7h12v9h-12z M13.5 10h4l3.5 3.2v2.8h-7.5"/><circle cx="5.5" cy="17.6" r="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.6" cy="17.6" r="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M9 3.5 3 6.5l1.6 3.2L6.6 9l.2 11h10.4l.2-11 2 1.5 1.6-3.2-6-3.8c-1 1.5-2.2 2.2-3.5 2.2S10 5 9 3.5z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-empty" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M5.4 7.6h13.2l-1 12.8H6.4zM8.6 10.4V6.2a3.4 3.4 0 0 1 6.8 0v4.2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-asterisk" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+</defs>
+</svg>
+
+<!-- announcement bar -->
+<div class="announce"><b>Fresh stock</b><span class="dot">✳</span><span class="ann-mid">Made in Pakistan</span><span class="dot">✳</span><b>Free delivery on Rs. 3,500+</b></div>
+
+<!-- header — glass navbar -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">ROVE<em>·</em><span class="tag">Studios</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="tryroom.html">Tryroom</a>
+      <a href="fragrance.html">Fragrance</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="sale" href="shop.html#final-call">Sale</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchOpen" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" id="cartOpen" aria-label="Shopping bag"><svg><use href="#i-bag"/></svg><span class="cart-count" id="cartCount" aria-hidden="true">0</span></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==================== SHOP FILM HERO ==================== -->
+<div class="shop-hero" id="welcome">
+  <div class="sh-copy">
+    <span class="kicker sh-kicker">The catalog — Vol. 01</span>
+    <h1 class="sh-title">Every piece.<br><em>One drop.</em></h1>
+    <p class="sh-lede">Seven heavyweights — oversized, overbuilt, printed and stitched in Karachi. Sizes run true; stock runs out. Turn the sound on for the full film.</p>
+    <div class="sh-actions">
+      <a class="btn btn-solid" href="#final-call">Shop the sale <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#catalog">Browse the drop</a>
+    </div>
+    <div class="sh-meta">
+      <span><b>11 pieces</b> 7 fits · 4 scents</span>
+      <span><b>COD</b> Nationwide</span>
+      <span><b>Free delivery</b> Rs. 3,500+</span>
+    </div>
+  </div>
+  <div class="sh-media">
+    <video class="sh-video" id="shopFilm" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="./assets/shop-film-poster.jpg" aria-label="Rove Studios shop film — Vol. 01 campaign">
+      <source src="./assets/shop-film.mp4" type="video/mp4">
+    </video>
+    <button class="sh-play" id="shopPlay" type="button" aria-label="Play the shop film">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+      <span>Play film</span>
+    </button>
+    <button class="sound-toggle" id="shopSound" type="button" aria-pressed="false" aria-label="Turn original sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.2h3.8L13 5.2v13.6l-5.2-4H4z" fill="currentColor"/>
+        <path class="wave" d="M16 8.4a5.2 5.2 0 0 1 0 7.2M18.6 5.9a8.6 8.6 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="slash" d="M4.2 3.8 20.2 19.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>Sound on</span>
+    </button>
+    <span class="sh-badge">Rove Studios — Shop film</span>
+  </div>
+</div>
+
+<!-- ==================== FINAL CALL — SALE ==================== -->
+<section id="final-call" class="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Sale — Final call</span>
+        <h2>Final call.</h2>
+        <p class="sub">Last units from Vol. 01 — up to 20% off. Once they're gone, they're gone.</p>
+      </div>
+    </div>
+
+    <div class="drop-grid">
+      <article class="drop-card reveal" data-card="p5">
+        <div class="drop-img">
+          <img src="./assets/pic%205.jpeg" alt="Women's Varsity Jacket — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%205.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Last units</span>
+          <span class="sale-badge">Sale</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Women's Varsity Jacket">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p5">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Women's Varsity Jacket</h3>
+          <div class="drop-meta">
+            <span class="drop-cat">Women's Jacket</span>
+            <span class="drop-price">Rs. 4,899 <s class="drop-was">Rs. 5,999</s></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" data-card="p6">
+        <div class="drop-img">
+          <img src="./assets/pic%206.jpeg" alt="Women's Oversized Tee — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%206.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Last units</span>
+          <span class="sale-badge">Sale</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Women's Oversized Tee">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p6">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Women's Oversized Tee</h3>
+          <div class="drop-meta">
+            <span class="drop-cat">Women's Tee</span>
+            <span class="drop-price">Rs. 1,999 <s class="drop-was">Rs. 2,499</s></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" data-card="p7">
+        <div class="drop-img">
+          <img src="./assets/pic%207.jpeg" alt="Women's Baggy Cargo Jeans — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%207.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Last units</span>
+          <span class="sale-badge">Sale</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Women's Baggy Cargo Jeans">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p7">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Women's Baggy Cargo Jeans</h3>
+          <div class="drop-meta">
+            <span class="drop-cat">Women's Bottoms</span>
+            <span class="drop-price">Rs. 3,599 <s class="drop-was">Rs. 4,499</s></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MEN ==================== -->
+<section id="catalog" class="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">01 — Men · 03 pieces</span>
+        <h2>Built for<br>the street.</h2>
+        <p class="sub">Heavyweight shells, boxy tees and wide cargo — the three pieces that opened Vol. 01.</p>
+      </div>
+    </div>
+
+    <div class="drop-grid">
+      <article class="drop-card reveal" id="card-p1" data-card="p1">
+        <div class="drop-img">
+          <img src="./assets/pic%201.jpeg" alt="Techwear Utility Jacket — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%201.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Outerwear</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Techwear Utility Jacket">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p1">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Techwear Utility Jacket</h3>
+          <div class="drop-meta"><span class="drop-cat">Men's Jacket</span><span class="drop-price">Rs. 5,499</span></div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" id="card-p2" data-card="p2">
+        <div class="drop-img">
+          <img src="./assets/pic%202.jpeg" alt="Void Graphic Tee — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%202.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Tee</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Void Graphic Tee">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p2">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Void Graphic Tee</h3>
+          <div class="drop-meta"><span class="drop-cat">Men's Tee</span><span class="drop-price">Rs. 2,199</span></div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" id="card-p3" data-card="p3">
+        <div class="drop-img">
+          <img src="./assets/pic%203.jpeg" alt="Wide-Leg Cargo Pants — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%203.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Bottoms</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Wide-Leg Cargo Pants">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p3">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Wide-Leg Cargo Pants</h3>
+          <div class="drop-meta"><span class="drop-cat">Men's Bottoms</span><span class="drop-price">Rs. 3,299</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WOMEN ==================== -->
+<section id="women" class="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">02 — Women · 04 pieces</span>
+        <h2>Sharp, soft,<br>loud.</h2>
+        <p class="sub">Oversized hoodie, cropped varsity, boyfriend tee and floor-grazing cargo denim — last units of each.</p>
+      </div>
+    </div>
+
+    <div class="drop-grid">
+      <article class="drop-card reveal" id="card-p4" data-card="p4">
+        <div class="drop-img">
+          <img src="./assets/pic%204.jpeg" alt="Shadow Oversized Hoodie — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%204.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Hoodie</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Shadow Oversized Hoodie">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p4">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Shadow Oversized Hoodie</h3>
+          <div class="drop-meta"><span class="drop-cat">Women's Hoodie</span><span class="drop-price">Rs. 3,899</span></div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" id="card-p5" data-card="p5">
+        <div class="drop-img">
+          <img src="./assets/pic%205.jpeg" alt="Women's Varsity Jacket — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%205.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Women</span>
+          <span class="sale-badge">Sale</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Women's Varsity Jacket">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p5">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Women's Varsity Jacket</h3>
+          <div class="drop-meta">
+            <span class="drop-cat">Women's Jacket</span>
+            <span class="drop-price">Rs. 4,899 <s class="drop-was">Rs. 5,999</s></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" id="card-p6" data-card="p6">
+        <div class="drop-img">
+          <img src="./assets/pic%206.jpeg" alt="Women's Oversized Tee — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%206.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Women</span>
+          <span class="sale-badge">Sale</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Women's Oversized Tee">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p6">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Women's Oversized Tee</h3>
+          <div class="drop-meta">
+            <span class="drop-cat">Women's Tee</span>
+            <span class="drop-price">Rs. 1,999 <s class="drop-was">Rs. 2,499</s></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal" id="card-p7" data-card="p7">
+        <div class="drop-img">
+          <img src="./assets/pic%207.jpeg" alt="Women's Baggy Cargo Jeans — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/pic%207.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Bottoms</span>
+          <span class="sale-badge">Sale</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick">
+            <select aria-label="Choose size — Women's Baggy Cargo Jeans">
+              <option value="" selected disabled>Size</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+            <button class="drop-add" data-id="p7">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>Women's Baggy Cargo Jeans</h3>
+          <div class="drop-meta">
+            <span class="drop-cat">Women's Bottoms</span>
+            <span class="drop-price">Rs. 3,599 <s class="drop-was">Rs. 4,499</s></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CAMPAIGN GALLERY — street fits ==================== -->
+<section class="photo-band" id="street-fits">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Campaign — Street fits</span>
+        <h2>Worn on the street.</h2>
+        <p class="sub">Four frames from the Vol. 01 shoot — the fits off the rail and on real people.</p>
+      </div>
+      <a class="sec-link" href="tryroom.html">Try the fits on <span class="arr">→</span></a>
+    </div>
+    <div class="photo-grid four reveal">
+      <figure class="photo-card">
+        <img src="./assets/new%20pic%203.jpeg" alt="Rove Studios brown graphic crewneck with grey cargo trousers, shot on location" loading="lazy" decoding="async">
+        <figcaption class="photo-cap"><span>01 — The everyday</span><b>Brown crew · Cargo grey</b></figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./assets/new%20pic%204.jpeg" alt="Rove Studios cropped grey denim jacket with black cargo trousers, shot on location" loading="lazy" decoding="async">
+        <figcaption class="photo-cap"><span>02 — After hours</span><b>Cropped denim · Cargo black</b></figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./assets/new%20pic%205.jpeg" alt="Rove Studios red and cream varsity jacket with washed denim, shot on location" loading="lazy" decoding="async">
+        <figcaption class="photo-cap"><span>03 — Varsity club</span><b>Red varsity · Washed denim</b></figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./assets/new%20pic%206.jpeg" alt="Rove Studios olive zip hoodie with wide black trousers, shot on a rooftop" loading="lazy" decoding="async">
+        <figcaption class="photo-cap"><span>04 — Rooftop</span><b>Olive zip · Wide black</b></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FRAGRANCE ==================== -->
+<section id="fragrance-line" class="products">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">03 — Fragrance · 04 scents</span>
+        <h2>The scent<br>line.</h2>
+        <p class="sub">Smoked oud, cold marine, black orchid and golden amber — four signatures, 50 ml each, bottled in Lahore.</p>
+      </div>
+      <a class="sec-link" href="fragrance.html">Explore the scent page <span class="arr">→</span></a>
+    </div>
+
+    <div class="drop-grid frag-grid">
+      <article class="drop-card reveal fcard" id="card-p8" data-card="p8">
+        <div class="drop-img">
+          <img src="./assets/perfume%201.jpeg" alt="EMBER OUD — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/perfume%201.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Men</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick solo">
+            <button class="drop-add" data-id="p8">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>EMBER OUD</h3>
+          <div class="drop-meta"><span class="drop-cat">Men's Fragrance</span><span class="drop-price">Rs. 6,499</span></div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal fcard" id="card-p9" data-card="p9">
+        <div class="drop-img">
+          <img src="./assets/perfume%202.jpeg" alt="SURGE AQUA — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/perfume%202.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Men</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick solo">
+            <button class="drop-add" data-id="p9">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>SURGE AQUA</h3>
+          <div class="drop-meta"><span class="drop-cat">Men's Fragrance</span><span class="drop-price">Rs. 5,999</span></div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal fcard" id="card-p10" data-card="p10">
+        <div class="drop-img">
+          <img src="./assets/perfume%203.jpeg" alt="NOIR BLOOM — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/perfume%203.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Women</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick solo">
+            <button class="drop-add" data-id="p10">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>NOIR BLOOM</h3>
+          <div class="drop-meta"><span class="drop-cat">Women's Fragrance</span><span class="drop-price">Rs. 7,199</span></div>
+        </div>
+      </article>
+
+      <article class="drop-card reveal fcard" id="card-p11" data-card="p11">
+        <div class="drop-img">
+          <img src="./assets/perfume%204.jpeg" alt="SOLAR AMBER — Rove Studios" loading="lazy" decoding="async">
+          <img class="v-side" src="./assets/perfume%204.jpeg" alt="" loading="lazy" decoding="async">
+          <span class="drop-chip">Women</span>
+          <button class="drop-view" type="button">Quick View<span class="arr">→</span></button>
+          <div class="drop-quick solo">
+            <button class="drop-add" data-id="p11">Add to Cart</button>
+          </div>
+        </div>
+        <div class="drop-body">
+          <h3>SOLAR AMBER</h3>
+          <div class="drop-meta"><span class="drop-cat">Women's Fragrance</span><span class="drop-price">Rs. 6,899</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="faq">
+      <div class="section-head reveal" style="justify-content:flex-start">
+        <div>
+          <span class="kicker">04 — FAQ</span>
+          <h2>Straight answers.</h2>
+        </div>
+      </div>
+
+      <details class="faq-item reveal" open>
+        <summary><span class="idx">01</span>Will it shrink?<span class="plus"></span></summary>
+        <div class="ans">Everything is <b>pre-washed and enzyme-finished</b> before printing, so shrinkage stays under ~3% — basically a one-time settle. Wash cold, inside-out, and hang dry to keep the boxy fit locked for years.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="idx">02</span>How does cash on delivery work?<span class="plus"></span></summary>
+        <div class="ans">Pick <b>COD at checkout</b> and pay the courier when the parcel lands — any city in Pakistan, no card needed. If you'd rather pay ahead, bank transfer and wallet transfer are available too. Orders over Rs. 3,500 ship free either way.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary><span class="idx">03</span>What if the size is wrong?<span class="plus"></span></summary>
+        <div class="ans">You get <b>7 days from delivery</b> to swap any unworn piece with its tags on. If we mixed up your order, we cover both-way shipping; if you just changed your mind, you cover the return leg and we cover the restock. Fits can also be checked with the size chart on every product page.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- footer -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">ROVE<em>·</em><span class="tag" style="transform:translateY(-1px)">Studios</span></a>
+      <p>A Pakistani streetwear label built on oversized fits and limited-run prints. Designed for the streets of Karachi — worn everywhere else.</p>
+      <address>
+        <b>Studio</b> — Plot 3B, Khayaban-e-Shahbaz, DHA Phase 6, Karachi 75350<br>
+        <b>Phone</b> — +92 300 0000000<br>
+        <b>Email</b> — hello@rovestudios.pk
+      </address>
+      <div class="socials">
+        <a class="social" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg><use href="#i-insta"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="shop.html">The Full Catalog</a></li>
+        <li><a href="tryroom.html">Virtual Tryroom</a></li>
+        <li><a href="shop.html#final-call">Final Call — Sale</a></li>
+        <li><a href="shop.html#catalog">Drop Vol. 01</a></li>
+        <li><a href="index.html#new-arrivals">The Current Drop</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="shop.html#faq">FAQs</a></li>
+        <li><a href="shop.html#faq">Shipping &amp; Returns</a></li>
+        <li><a href="shop.html#faq">Size Guide</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col newsletter">
+      <h4>Newsletter</h4>
+      <p class="nl-title">Get the drop before it sells out.</p>
+      <p>Early access to every Friday release, plus subscriber-only deals.</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" id="nlEmail" placeholder="your@email.com" aria-label="Email address" required>
+        <button type="submit" id="nlBtn">Notify me</button>
+      </form>
+      <div class="nl-note" id="nlNote">No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© 2026 Rove Studios · Printed in Pakistan</span>
+    <span>Cash on delivery <i>✳</i> Free delivery on Rs. 3,500+</span>
+  </div>
+</footer>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="navDrawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">Menu <i>·</i> SS-01</span>
+    <button class="x" data-close aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <nav class="nav-list" aria-label="Mobile">
+      <a href="index.html" data-close><span class="no">01</span>Home</a>
+      <a href="shop.html" data-close><span class="no">02</span>Shop</a>
+      <a href="tryroom.html" data-close><span class="no">03</span>Tryroom</a>
+      <a href="fragrance.html" data-close><span class="no">04</span>Fragrance</a>
+      <a href="about.html" data-close><span class="no">05</span>About</a>
+      <a href="contact.html" data-close><span class="no">06</span>Contact</a>
+      <a class="hot" href="shop.html#final-call" data-close><span class="no">07</span>Sale</a>
+    </nav>
+    <div class="nav-foot">
+      <span><i>✳</i> Free delivery on Rs. 3,500+</span>
+      <span><i>✳</i> Cash on delivery available</span>
+      <span><i>✳</i> Restocks every Friday</span>
+    </div>
+  </div>
+</aside>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="t">Your Bag <i id="bagCount">(0)</i></span>
+    <button class="x" data-close aria-label="Close bag"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <div class="ship-note"><span id="shipMsg">Free delivery at Rs. 3,500</span><i id="shipLeft"></i></div>
+    <div class="ship-bar"><b id="shipBar"></b></div>
+    <div class="cart-items" id="cartItems"></div>
+  </div>
+  <div class="drawer-foot cart-foot">
+    <div class="sub-row"><span class="l">Subtotal</span><span class="v" id="subTotal">Rs. 0</span></div>
+    <div class="fine">Taxes included · Pay cash on delivery at checkout</div>
+    <button class="checkout" id="checkoutBtn">Checkout — COD</button>
+  </div>
+</aside>
+
+<div class="search-panel" id="searchPanel" aria-hidden="true">
+  <div class="search-in">
+    <label class="search-bar">
+      <svg><use href="#i-search"/></svg>
+      <input type="text" id="searchInput" placeholder="Search the drop — try &ldquo;hoodie&rdquo;" aria-label="Search products">
+      <button class="x" data-close aria-label="Close search"><svg><use href="#i-x"/></svg></button>
+    </label>
+    <div class="search-hint" id="searchHint">Popular: Shadow Hoodie ✳ Utility Jacket ✳ Cargo ✳ Vol. 01</div>
+    <div class="search-res" id="searchRes"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- welcome popup — 10% off -->
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-label="Welcome offer" aria-hidden="true">
+  <div class="popup-card" id="popupCard">
+    <button class="popup-x" id="popupX" aria-label="Close offer"><svg><use href="#i-x"/></svg></button>
+    <span class="kicker">Limited welcome drop</span>
+    <h3 class="popup-title">10% off your<br>first <em>drop</em></h3>
+    <p class="popup-sub">Join the list — we'll send the code, plus early access to every Friday release.</p>
+    <form class="popup-form" id="popupForm">
+      <input type="email" id="popupEmail" placeholder="your@email.com" aria-label="Email address" required>
+      <button type="submit" class="btn btn-solid">Claim 10% off</button>
+    </form>
+    <div class="popup-done" id="popupDone">
+      <b>Code locked in: ROVE10</b>
+      <small>Applied at checkout on your first order. Check your inbox ✳</small>
+    </div>
+    <div class="popup-note">No spam. One email per drop, unsubscribe anytime.</div>
+  </div>
+</div>
+
+<script>
+/* shop film — muted autoplay, original audio on tap, manual play if autoplay is blocked */
+(function(){
+  var film = document.getElementById('shopFilm'),
+      btn  = document.getElementById('shopSound'),
+      playBtn = document.getElementById('shopPlay'),
+      media = film ? film.closest('.sh-media') : null;
+  if (!film || !btn) return;
+  var label = btn.querySelector('span');
+  function paint(on){
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Turn original sound off' : 'Turn original sound on');
+    if (label) label.textContent = on ? 'Sound off' : 'Sound on';
+  }
+  function blocked(){
+    if (media) media.classList.add('blocked');
+    paint(false);
+  }
+  function start(){
+    var p = film.play();
+    if (p && p.catch) p.catch(blocked);
+  }
+  btn.addEventListener('click', function(){
+    var turnOn = film.muted;
+    film.muted = !turnOn;
+    if (turnOn){
+      film.volume = 1;
+      start();
+    }
+    paint(turnOn);
+  });
+  if (playBtn){
+    playBtn.addEventListener('click', function(){
+      film.muted = false;
+      film.volume = 1;
+      start();
+      paint(true);
+      if (media) media.classList.remove('blocked');
+    });
+  }
+  film.addEventListener('playing', function(){
+    if (media) media.classList.remove('blocked');
+    paint(!film.muted);
+  });
+  film.addEventListener('volumechange', function(){ paint(!film.muted); });
+  film.addEventListener('click', function(){ if (film.paused) start(); });
+  paint(false);
+  start();
+})();
+</script>
+<script src="./assets/app.js?v=6"></script>
+</body>
+</html>
